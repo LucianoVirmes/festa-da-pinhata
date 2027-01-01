@@ -54,6 +54,15 @@ python3 -m http.server 8137 --bind 127.0.0.1
 
 Depois, abra http://127.0.0.1:8137/.
 
+## Instalar no celular
+
+A página é um PWA. Abra https://lucianovirmes.github.io/festa-da-pinhata/ e:
+
+- **Android:** no Chrome, menu de três pontos e "Instalar app" ou "Adicionar à tela inicial".
+- **iPhone:** no Safari, Compartilhar e "Adicionar à Tela de Início".
+
+Depois da primeira abertura com internet, o jogo também abre sem conexão.
+
 ## Visitas, apoio e publicidade
 
 O bloco `SITE`, em `index.html`, ativa a contagem de visitas pelo GoatCounter, um apoio por Pix ou link e um espaço identificado como "Publicidade". A contagem de visitas está ligada; o apoio e a publicidade estão desligados. Se você copiar o projeto, troque ou apague o código em `goatcounter`. Este projeto não aceita anúncio nem link de afiliado de casa de aposta.

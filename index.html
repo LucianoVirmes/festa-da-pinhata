@@ -5,7 +5,15 @@
 <title>Festa da Pinhata</title>
 <meta name="claude:search" content="Demonstração jogável de caça-níquel com tema de festa mexicana, usando só créditos fictícios. A pessoa escolhe a aposta, gira uma grade 5x3 com cascatas, curingas e rodadas grátis, pode abrir o bônus direto e tem um painel para escolher resultados e taxas. Visual rosa, turquesa e amarelo com um burrinho de pinhata. Também: slot demo, tragamonedas, piñata.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
+<meta name="description" content="Demonstração de caça-níquel com créditos fictícios que mostra como os resultados podem ser manipulados.">
+<meta name="theme-color" content="#ffc629">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pinhata">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#d81b6a;--deep:#8f0d47;--teal:#067a7b;--sun:#ffc629;--paper:#fff3d9;--ink:#3b0a22;--t:.38s}
 *{box-sizing:border-box;min-width:0}
@@ -170,6 +178,11 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}dt{font-siz
 <p id="rs" hidden><strong>Inclui giros manipulados.</strong></p>
 <p>Com o painel desligado, o retorno médio medido em simulação é de cerca de 95%. No longo prazo, o jogador perde.</p><p style="margin-top:14px"><button id="zerar">Recomeçar com 1.000 créditos</button></p></div>
 </div>
+<div id="app"><h2>Instale no celular</h2>
+<p id="inst" hidden style="margin-top:12px"><button id="instalar">Instalar app</button></p>
+<ul><li><strong>Android:</strong> no Chrome, abra o menu de três pontos e toque em “Instalar app” ou “Adicionar à tela inicial”.</li>
+<li><strong>iPhone:</strong> no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.</li>
+<li>Depois da primeira abertura com internet, o jogo também abre sem conexão.</li></ul></div>
 <div class="two" id="extras" hidden>
 <div id="apoio" hidden><h2>Apoie o projeto</h2><p>O apoio é voluntário e não compra créditos nem muda o jogo.</p><p id="pixbox" hidden>Chave Pix: <strong id="pix"></strong></p><p id="linkbox" hidden><a id="apoiolink" rel="noopener">Abrir página de apoio</a></p></div>
 <aside id="pub" hidden><p>Publicidade</p><a id="publink" rel="sponsored noopener"></a></aside>
@@ -492,6 +505,14 @@ $('som').onclick=()=>{st.som=!st.som;save();hud();tone(520)};
 $('aposta').onchange=e=>{st.bet=+e.target.value;save();pays()};
 $('zerar').onclick=()=>{if(busy)return;st={...fresh(),som:st.som,bet:st.bet,ctl:st.ctl};view=st.saldo;save();say('Saldo de volta a 1.000 créditos');hud()};
 addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&$('panel').hidden){e.preventDefault();if(!e.repeat)play()}});
+
+// App instalável
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('app').hidden=true;
+let convite;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;$('inst').hidden=false});
+$('instalar').onclick=async()=>{const c=convite;convite=null;$('inst').hidden=true;await c?.prompt()};
+addEventListener('appinstalled',()=>$('app').hidden=true);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 // Visitas, apoio e publicidade
 const on=(...ids)=>ids.forEach(i=>$(i).hidden=false),web=u=>/^https:\/\//.test(u);
